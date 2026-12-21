@@ -92,6 +92,12 @@ Job queues are really helpful to asynchronously process tasks. This can be sendi
 
 - [n0nag0n/simple-job-queue](/awesome-plugins/simple-job-queue) - Simple Job Queue is a library that can be used to process jobs asynchronously. It can be used with beanstalkd, MySQL/MariaDB, SQLite, and PostgreSQL.
 
+## Payments
+
+Accept crypto payments and verify signed payment webhooks directly in your FlightPHP application.
+
+- [paymos/flight-paymos](https://github.com/Paymos-labs/flight-paymos) - FlightPHP v3 plugin for [Paymos](https://paymos.io/) crypto payments with HMAC-SHA256 webhook verification middleware, bounded request body reading, replay protection, RFC 9457 Problem Details, and a full Merchant API v1 client. This is an unofficial community plugin.
+
 ## Session
 
 Sessions aren't really useful for API's but for building out a web application, sessions can be crucial for maintaining state and login information.
