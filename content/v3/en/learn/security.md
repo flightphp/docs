@@ -442,6 +442,17 @@ Flight::set('flight.allow_method_override', false);
 
 The default value is `true` for backwards compatibility, but **setting it to `false` is strongly recommended** for any application that does not explicitly need the override feature.
 
+#### `flight.method_override_post_only`
+
+If you do need method override (for example, HTML forms that send `PUT` or `DELETE` through a `_method` field), you can limit it to real `POST` requests. With this on, a `GET` request that carries `_method=DELETE` or an `X-HTTP-Method-Override` header stays a `GET`, so a simple link or image tag can't reach your `DELETE`, `PUT`, or `PATCH` routes. A `POST` with `_method=DELETE` still works like before.
+
+```php
+// In your index.php or bootstrap file, before Flight::start()
+Flight::set('flight.method_override_post_only', true);
+```
+
+The default is `false` for backwards compatibility. It only matters while `flight.allow_method_override` is `true`; if you turned override off completely, you don't need it.
+
 #### `flight.debug`
 
 Flight has a `flight.debug` setting that controls whether detailed error information (exception message, code, and full stack trace) is rendered in the browser when an unhandled exception occurs. The default is `false`, which means only a generic `500 Internal Server Error` message is shown — no internal details are leaked to the client.
@@ -486,6 +497,8 @@ If you use Twig or Latte with their own filesystem loaders pointed at your views
 ```php
 // index.php or applied from app config / bootstrap
 Flight::set('flight.allow_method_override', false);
+// or, if you need override for HTML forms, keep it but only for POST:
+// Flight::set('flight.method_override_post_only', true);
 Flight::set('flight.debug', false);
 Flight::set('flight.log_errors', true);
 Flight::set('flight.views.restrict_to_path', true);
@@ -578,6 +591,7 @@ Flight::before('start', function() {
 ## Changelog
 - Docs – Skeleton `App\Middleware`, Twig CSRF/XSS notes, SimplePdo, secrets/`.env`, and `SECURITY.md` for AI-friendly projects.
 - Docs – Documented `flight.views.restrict_to_path` under Flight Configuration Hardening (opt-in path containment for native views).
+- v3.19.7 - Added `flight.method_override_post_only` to Flight Configuration Hardening.
 - v3.18.1 - Added Flight Configuration Hardening section covering `flight.allow_method_override`, `flight.debug`, and JSONP callback validation.
 - v3.1.0 - Added sections on CORS, Error Handling, Input Sanitization, Password Hashing, and Rate Limiting.
 - v2.0 - Added escaping for default views to prevent XSS.

@@ -37,6 +37,8 @@ The following is a list of all the available configuration settings:
 - **flight.allow_method_override** `bool` - Allow the HTTP method to be overridden via the `X-HTTP-Method-Override` request header or a `_method` field in the POST body. (default: true)
   - **Setting this to `false` is recommended** for applications that do not need HTML-form-based method spoofing, as it prevents clients from forging `DELETE` or `PUT` requests through a standard POST form.
   - See [Security](/learn/security#flight-configuration-hardening) for more details.
+- **flight.method_override_post_only** `bool` - When `true`, method override is only honored if the real request method is `POST`, so a `GET` can't be turned into `DELETE`, `PUT`, or `PATCH`. Only applies while `flight.allow_method_override` is `true`. (default: false)
+  - See [Security](/learn/security#flightmethod_override_post_only) for more details.
 - **flight.views.path** `string` - Directory containing view template files. (default: ./views)
 - **flight.views.extension** `string` - View template file extension. (default: `.php`; the official skeleton sets this to `.twig` when using Twig)
 - **flight.views.restrict_to_path** `bool` - When `true`, Flight's native `View` only accepts template files that resolve inside `flight.views.path`. (default: `false`). **Turn this on** for apps that use native views. See [Security](/learn/security#flightviewsrestrict_to_path).
@@ -186,6 +188,7 @@ Flight::map('notFound', function () {
 ## Changelog
 - Docs – Noted `flight.views.restrict_to_path` next to view path settings.
 - Docs – Document skeleton-style config / `.env` layering and Twig view extension default for new projects.
+- v3.19.7 - Added `flight.method_override_post_only` configuration option.
 - v3.18.1 - Added `flight.debug` and `flight.allow_method_override` configuration options.
 - v3.5.0 - Added configuration for `flight.v2.output_buffering` to support legacy output buffering behavior.
 - v2.0 - Core configurations added.
