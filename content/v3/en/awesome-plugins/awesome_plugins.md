@@ -57,6 +57,12 @@ Cookies are a great way to store small bits of data on the client side. They can
 
 - [overclokk/cookie](/awesome-plugins/php-cookie) - PHP Cookie is a PHP library that provides a simple and effective way to manage cookies.
 
+## Currency & Exchange Rates
+
+Show prices in your visitor's currency, convert amounts, or look up VAT rates without hand-rolling an HTTP client.
+
+- [unirate/flight-unirate](https://github.com/UniRate-API/flight-unirate) - FlightPHP v3 plugin for the [UniRate API](https://unirateapi.com/): live exchange rates, currency conversion and VAT rates as `Flight::unirate()`, plus optional JSON routes. Uses only ext-curl and ext-json, no other packages. This is an unofficial community plugin.
+
 ## Debugging
 
 Debugging is crucial when you are developing in your local environment. There are a few plugins that can elevate your debugging experience.
